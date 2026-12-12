@@ -24,7 +24,7 @@
 --bg:#eef1f9;--card:#fff;--text:#16213a;--muted:#5b6682;--blue:#004aad;--blue-dark:#00378a;--orange:#f4691a;
 --chip:#e6eefb;--chipt:#00378a;--line:#e1e6f2;--link:#004aad;color-scheme:light}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
 body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--blue-dark);z-index:30}
 a{color:inherit;text-decoration:none}
@@ -51,10 +51,11 @@ nav a:hover{background:var(--chip)}
 .burger{display:flex}}
 
 /* ===== Hero ===== */
-.hero{background:linear-gradient(160deg,#00378a,#004aad 70%);color:#fff;padding:40px 0 64px}
-.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 10px}
+.hero{background:linear-gradient(160deg,#00378a,#004aad 70%);color:#fff;padding:56px 0 64px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
 .hero p{margin:0;opacity:.9;max-width:560px}
 .up{margin-top:-36px}
+.hero .area{margin-top:8px;font-size:13px;opacity:.8}
 
 /* ===== Panel, statistik, tombol, chip, footer ===== */
 .panel{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 4px 18px rgba(15,23,42,.07);margin-bottom:16px}
@@ -117,6 +118,9 @@ footer{padding-bottom:90px}
 .gal{scroll-margin-top:120px}
 .gmore{border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:12px 22px;border-radius:12px;cursor:pointer}
 .gmore[hidden]{display:none}
+.gempty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:14px;line-height:1.5;padding:28px 16px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}
+.gempty b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+.gempty a{display:inline-block;margin-top:10px;color:var(--link);font-weight:700}
 #gless{background:var(--chip);color:var(--chipt)}
 .lbn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:22px;cursor:pointer;z-index:2}
 .lbn.p{left:10px}
@@ -143,6 +147,7 @@ footer{padding-bottom:90px}
 <section class="hero"><div class="wrap">
 <h1>Satu Nama Untuk Memenuhi Kebutuhan Anda.</h1>
 <p>Layanan praktis Gresik, Sidoarjo &amp; Surabaya dengan tarif jelas sejak awal, tanpa biaya tersembunyi.</p>
+<p class="area">Area layanan: Surabaya, Sidoarjo &amp; Gresik. Di luar area tersebut bisa dikondisikan, tanya dulu via WhatsApp ya kak.</p>
 <div class="cta"><a class="btn" href="#pricelist">Lihat Pricelist</a><a class="btn g" href="https://wa.me/6285111340038" target="_blank" rel="noopener">Chat WhatsApp</a></div>
 </div></section>
 
@@ -153,9 +158,11 @@ footer{padding-bottom:90px}
 <p class="muted sm">Kuras air dan endapan, pembersihan dinding dan dasar tandon, bilas bersih.</p>
 <div class="tiers">
 <div class="tier"><div class="cap">UKURAN TANDON</div><h3>Tandon Sedang</h3><p>500L – 2.000L</p><div class="rate"><small>TARIF<br>LAYANAN</small><b>Rp 100.000 – 150.000*</b></div></div>
-<div class="tier"><div class="cap">UKURAN TANDON</div><h3>Tandon Besar</h3><p>Di atas 2.000L</p><div class="rate"><small>TARIF<br>LAYANAN</small><b>Rp 150.000 – 300.000*</b></div></div>
+<div class="tier"><div class="cap">UKURAN TANDON</div><h3>Tandon Besar</h3><p>2.000L – 3.000L</p><div class="rate"><small>TARIF<br>LAYANAN</small><b>Rp 150.000 – 250.000*</b></div></div>
+<div class="tier"><div class="cap">UKURAN TANDON</div><h3>Tandon Jumbo</h3><p>3.000L – 5.000L</p><div class="rate"><small>TARIF<br>LAYANAN</small><b>Rp 250.000 – 350.000*</b></div></div>
 </div>
 <p class="muted sm" style="margin-top:12px">*Estimasi harga bergantung pada dimensi dan kondisi di dalam tandon.</p>
+<p class="muted sm" style="margin-top:6px">Area layanan: Surabaya, Sidoarjo &amp; Gresik. Di luar area tersebut bisa dikondisikan (ada penyesuaian tarif), silakan tanya dulu via WhatsApp.</p>
 <div class="chips pchips"><span class="chip">Garansi Bersih</span><span class="chip">1–2 Petugas</span><span class="chip">Sabtu–Minggu</span></div>
 <a class="btn pbtn" href="https://wa.me/6285111340038?text=Halo%20kak%2C%20saya%20mau%20tanya%20ongkos%20kuras%20tandon" target="_blank" rel="noopener">Pesan via WhatsApp</a>
 </section>
@@ -227,6 +234,18 @@ bg.addEventListener("click",function(e){
   bg.setAttribute("aria-expanded",o);
 });
 document.addEventListener("click",tutup);
+/* Scroll halus ke section saat menu / tombol #anchor dipilih (tidak bergantung CSS/pengaturan animasi HP) */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click",function(e){
+    var id=a.getAttribute("href").slice(1),el=id==="top"?null:document.getElementById(id);
+    if(id!=="top"&&!el)return;
+    e.preventDefault();
+    var hd=document.querySelector("header"),off=hd?hd.getBoundingClientRect().bottom+12:84;
+    var y=el?el.getBoundingClientRect().top+window.pageYOffset-off:0;
+    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+    try{history.replaceState(null,"",id==="top"?location.pathname+location.search:"#"+id)}catch(err){}
+  });
+});
 </script>
 <script>
 var DIR="./BAS_Homecare_Service/Porto/",mq=matchMedia("(min-width:700px)"),PAGE=mq.matches?6:4; /* HP: 4 card, tablet/desktop: 6 card */
@@ -234,9 +253,23 @@ var DIR="./BAS_Homecare_Service/Porto/",mq=matchMedia("(min-width:700px)"),PAGE=
 var FOTO=[];
 var gal=document.getElementById("gal"),more=document.getElementById("gmore"),less=document.getElementById("gless");
 var cur="all",shown=PAGE,list=[],idx=0;
+var loaded=false;
 function render(){
 list=FOTO.filter(function(p){return cur==="all"||p.k===cur});
 gal.textContent="";
+if(!list.length){
+var NM={all:"dokumentasi",tandon:"kuras tandon",kamar:"kamar mandi",umum:"umum"};
+var em=document.createElement("div");em.className="gempty";
+var eb=document.createElement("b");
+var es=document.createElement("span");
+if(!loaded){eb.textContent="Memuat foto…";}
+else{eb.textContent="Belum ada foto "+NM[cur];es.textContent=cur==="all"?"Chat WhatsApp kalau mau lihat contoh hasil kerja kami.":"Lihat kategori lain, atau chat WhatsApp untuk contoh hasil kerja.";}
+em.appendChild(eb);em.appendChild(es);
+if(loaded){var wa=document.createElement("a");wa.href="https://wa.me/6285111340038?text=Halo%20kak%2C%20boleh%20lihat%20contoh%20hasil%20kerja%3F";wa.target="_blank";wa.rel="noopener";wa.textContent="Chat WhatsApp";em.appendChild(wa);}
+gal.appendChild(em);
+more.hidden=true;less.hidden=true;
+return;
+}
 list.slice(0,shown).forEach(function(p,i){
 var b=document.createElement("button");b.type="button";b.className="gc";
 var im=document.createElement("div");im.className="im";
@@ -309,8 +342,18 @@ function muat(){
       var lok=(c[4]||"").trim(),des=(c[3]||"").trim();
       return{f:(c[0]||"").trim(),k:k||"umum",t:c[2]||"",d:[lok,des].filter(Boolean).join(" · ")};
     }).filter(function(p){return p.f});
-    if(data.length){FOTO=data.reverse();shown=PAGE;render()}
-  }).catch(function(){gal.textContent="Foto belum bisa dimuat. Coba segarkan halaman."});
+    loaded=true;if(data.length){FOTO=data.reverse();shown=PAGE}
+    document.querySelectorAll(".gf").forEach(function(b){var g=b.dataset.g;if(g!=="all"&&data.length)b.hidden=!FOTO.some(function(p){return p.k===g})});
+    render();
+  }).catch(function(){
+    gal.textContent="";more.hidden=true;less.hidden=true;
+    var em=document.createElement("div");em.className="gempty";
+    var eb=document.createElement("b");eb.textContent="Foto belum bisa dimuat";
+    var es=document.createElement("span");es.textContent="Periksa koneksi internet, lalu ketuk tombol di bawah.";
+    var rb=document.createElement("button");rb.type="button";rb.className="gmore";rb.style.marginTop="12px";rb.textContent="Coba lagi";
+    rb.addEventListener("click",function(){gal.textContent="";loaded=false;render();muat()});
+    em.appendChild(eb);em.appendChild(es);em.appendChild(rb);gal.appendChild(em);
+  });
 }
 render();
 muat();
