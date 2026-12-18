@@ -6,6 +6,12 @@
 <title>BAS Homecare Service – Kuras Tandon &amp; Cleaning Kamar Mandi | Berkah Amanah Sejahtera</title>
 <meta name="description" content="Kuras tandon dan cleaning kamar mandi di Gresik, Sidoarjo &amp; Surabaya. Tarif jelas, garansi bersih, bisa tunai atau transfer. Pesan via WhatsApp.">
 <meta name="theme-color" content="#00378a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BAS Homecare">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://bashomecare.github.io/">
@@ -83,9 +89,9 @@ footer{padding-bottom:90px}
 .tier .cap{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--muted)}
 .tier h3{margin:0;font-size:19px;line-height:1.25}
 .tier p{margin:0 0 12px;font-size:14px;color:var(--muted)}
-.tier .rate{margin-top:auto;background:var(--chip);border-radius:12px;border-bottom:3px solid var(--orange);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tier .rate{margin-top:auto;background:var(--chip);border-radius:12px;border-bottom:3px solid var(--orange);padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px}
 .tier .rate small{font-size:11px;font-weight:700;letter-spacing:.5px;line-height:1.25;color:var(--chipt)}
-.tier .rate b{font-size:clamp(17px,2.2vw,22px);color:var(--blue-dark);white-space:nowrap}
+.tier .rate b{font-size:clamp(16px,1.9vw,20px);color:var(--blue-dark);white-space:nowrap;margin-left:auto}
 .pchips{margin-top:12px}
 .pbtn{display:block;margin-top:16px}
 @media(min-width:700px){.pbtn{display:inline-block}}
@@ -357,6 +363,9 @@ function muat(){
 }
 render();
 muat();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}
 </script>
 </body>
 </html>
