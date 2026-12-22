@@ -78,14 +78,16 @@ footer b{color:var(--chipt);display:block}
 .wa-float{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:15;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:transform .2s}
 .wa-float:hover{transform:scale(1.07)}
 footer{padding-bottom:90px}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
 .tier{border:2px solid var(--blue);border-radius:16px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:2px}
 .tier .cap{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--muted)}
 .tier h3{margin:0;font-size:19px;line-height:1.25}
 .tier p{margin:0 0 12px;font-size:14px;color:var(--muted)}
-.tier .rate{margin-top:auto;background:var(--chip);border-radius:12px;border-bottom:3px solid var(--orange);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tier{min-width:0}
+.tier .rate{margin-top:auto;background:var(--chip);border-radius:12px;border-bottom:3px solid var(--orange);padding:10px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 .tier .rate small{font-size:11px;font-weight:700;letter-spacing:.5px;line-height:1.25;color:var(--chipt)}
-.tier .rate b{font-size:clamp(17px,2.2vw,22px);color:var(--blue-dark);white-space:nowrap}
+.tier .rate small br{display:none}
+.tier .rate b{font-size:clamp(17px,5vw,21px);line-height:1.3;color:var(--blue-dark);white-space:normal;overflow-wrap:anywhere}
 .pchips{margin-top:12px}
 .pbtn{display:block;margin-top:16px}
 @media(min-width:700px){.pbtn{display:inline-block}}
@@ -98,7 +100,8 @@ footer{padding-bottom:90px}
 /* ===== Porto (galeri), lightbox & langkah ===== */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(5,8,20,.95);display:flex;flex-direction:column}
 .lb[hidden]{display:none}
-.lbs{flex:1;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.lbm{position:relative;flex:1;min-height:0;display:flex}
+.lbs{flex:1;min-height:0;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 .lbs img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}
 .lbs img.z{max-width:none;max-height:none;width:250%;cursor:zoom-out}
 .lbx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:20px;cursor:pointer}
@@ -126,7 +129,12 @@ footer{padding-bottom:90px}
 .lbn.p{left:10px}
 .lbn.n{right:10px}
 .lbn[hidden]{display:none}
-.lbh{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);text-align:center;font-size:13px;color:rgba(255,255,255,.85);pointer-events:none;padding:0 64px}
+.lbh{flex:none;max-height:42vh;overflow:auto;background:#0d1530;border-top:3px solid var(--orange);color:#fff;text-align:left;padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.lbh .lbc{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:4px}
+.lbh .lbt{display:block;font-size:19px;line-height:1.3;margin-bottom:6px}
+.lbh .lbl{font-size:16px;font-weight:700;line-height:1.4;color:#ffb27a;margin-bottom:6px}
+.lbh .lbd{font-size:15px;line-height:1.6;color:rgba(255,255,255,.9)}
+@media(min-width:700px){.lbh{padding:16px max(24px,calc((100% - 760px)/2)) 20px}.lbh .lbt{font-size:22px}.lbh .lbl{font-size:17px}.lbh .lbd{font-size:16px}}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 .step{background:var(--chip);border-radius:14px;padding:14px}
@@ -222,7 +230,7 @@ footer{padding-bottom:90px}
 
 <a class="wa-float" href="https://wa.me/6285111340038?text=Halo%20kak%2C%20saya%20mau%20tanya%20ongkos%20kuras%20tandon" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.18 1.6 6L4 28l7.17-1.88a12.03 12.03 0 0 0 4.87 1.02h.01C22.68 27.14 28 21.74 28 15.1 28 8.4 22.68 3 16.04 3zm0 21.97h-.01a10 10 0 0 1-5.1-1.4l-.37-.22-3.8 1 1.02-3.7-.24-.38a9.96 9.96 0 0 1-1.53-5.3c0-5.5 4.5-9.97 10.03-9.97 5.5 0 10 4.47 10 9.97s-4.5 10-10 10zm5.5-7.47c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.64-.93-2.25-.25-.58-.5-.5-.68-.5l-.58-.01c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.23 5.13 4.53.72.3 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35z"/></svg></a>
 
-<div class="lb" id="lb" hidden><button class="lbx" id="lbx" aria-label="Tutup">✕</button><button class="lbn p" id="lbp" aria-label="Sebelumnya">‹</button><button class="lbn n" id="lbnx" aria-label="Berikutnya">›</button><div class="lbs" id="lbs"><img id="lbi" alt=""></div><div class="lbh" id="lbh"></div></div>
+<div class="lb" id="lb" hidden><div class="lbm"><button class="lbx" id="lbx" aria-label="Tutup">✕</button><button class="lbn p" id="lbp" aria-label="Sebelumnya">‹</button><button class="lbn n" id="lbnx" aria-label="Berikutnya">›</button><div class="lbs" id="lbs"><img id="lbi" alt=""></div></div><div class="lbh" id="lbh"></div></div>
 
 <script>
 var bg=document.getElementById("burger"),nv=document.querySelector("header nav");
@@ -299,7 +307,13 @@ var lbp=document.getElementById("lbp"),lbnx=document.getElementById("lbnx");
 function showLb(){
 var p=list[idx];
 lbi.src=src(p,1600);lbi.alt=p.t;lbi.className="";
-lbh.textContent=p.t+" · "+(idx+1)+" / "+list.length;
+lbh.textContent="";
+function mk(c,tx){var e=document.createElement("div");e.className=c;e.textContent=tx;lbh.appendChild(e)}
+mk("lbc",(idx+1)+" / "+list.length);
+var h=document.createElement("b");h.className="lbt";h.textContent=p.t;lbh.appendChild(h);
+var lk=p.l!==undefined?p.l:"",ds=p.e!==undefined?p.e:(p.d||"");
+if(lk)mk("lbl","📍 "+lk);
+if(ds)mk("lbd",ds);
 lbp.hidden=lbnx.hidden=list.length<2;
 }
 function openLb(i){idx=i;showLb();lb.hidden=false;document.body.style.overflow="hidden"}
@@ -340,7 +354,7 @@ function muat(){
       var k=(c[1]||"").trim().toLowerCase();
       if(k.indexOf("kamar")===0)k="kamar";
       var lok=(c[4]||"").trim(),des=(c[3]||"").trim();
-      return{f:(c[0]||"").trim(),k:k||"umum",t:c[2]||"",d:[lok,des].filter(Boolean).join(" · ")};
+      return{f:(c[0]||"").trim(),k:k||"umum",t:c[2]||"",l:lok,e:des,d:[lok,des].filter(Boolean).join(" · ")};
     }).filter(function(p){return p.f});
     loaded=true;if(data.length){FOTO=data.reverse();shown=PAGE}
     document.querySelectorAll(".gf").forEach(function(b){var g=b.dataset.g;if(g!=="all"&&data.length)b.hidden=!FOTO.some(function(p){return p.k===g})});
