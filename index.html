@@ -79,14 +79,14 @@ footer b{color:var(--chipt);display:block}
 .wa-float{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:15;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:transform .2s}
 .wa-float:hover{transform:scale(1.07)}
 footer{padding-bottom:90px}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px;margin-top:14px}
 .tier{border:2px solid var(--blue);border-radius:16px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:2px}
 .tier .cap{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--muted)}
 .tier h3{margin:0;font-size:19px;line-height:1.25}
 .tier p{margin:0 0 12px;font-size:14px;color:var(--muted)}
-.tier .rate{margin-top:auto;background:var(--chip);border-radius:12px;border-bottom:3px solid var(--orange);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tier .rate{margin-top:auto;background:var(--chip);border-radius:12px;border-bottom:3px solid var(--orange);padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px}
 .tier .rate small{font-size:11px;font-weight:700;letter-spacing:.5px;line-height:1.25;color:var(--chipt)}
-.tier .rate b{font-size:clamp(17px,2.2vw,22px);color:var(--blue-dark);white-space:nowrap}
+.tier .rate b{font-size:clamp(17px,2.2vw,20px);color:var(--blue-dark)}
 .pchips{margin-top:12px}
 .pbtn{display:block;margin-top:16px}
 @media(min-width:700px){.pbtn{display:inline-block}}
@@ -183,7 +183,6 @@ footer{padding-bottom:90px}
 <button class="gf" data-g="kamar">Kamar mandi</button>
 <button class="gf" data-g="umum">Umum</button>
 </div>
-<p class="muted" style="margin:0;font-size:13px">Ketuk foto untuk memperbesar.</p>
 <div class="gal" id="gal"></div>
 <div class="gbtns"><button class="gmore" id="gless" hidden>Muat lebih sedikit</button><button class="gmore" id="gmore" hidden>Muat lebih banyak</button></div>
 </section>
